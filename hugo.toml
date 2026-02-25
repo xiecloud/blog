@@ -1,0 +1,88 @@
+baseURL = 'https://your-blog.pages.dev'
+languageCode = 'zh-CN'
+title = '谢老师留学手记'
+theme = 'ananke'
+
+[params]
+  author = '谢老师'
+  description = '20年留学行业老兵，多国联申创始人，分享真实的留学申请经验与避坑指南'
+  keywords = ['留学', '美国留学', '英国留学', '澳洲留学', '留学申请', '留学中介']
+  
+  # 社交媒体
+  [params.social]
+    wechat = 'your-wechat-id'
+    
+  # 网站验证
+  [params.site_verification]
+    baidu = ''
+    google = ''
+
+[menu]
+  [[menu.main]]
+    name = '首页'
+    url = '/'
+    weight = 10
+  [[menu.main]]
+    name = '美国留学'
+    url = '/categories/美国留学/'
+    weight = 20
+  [[menu.main]]
+    name = '英国留学'
+    url = '/categories/英国留学/'
+    weight = 30
+  [[menu.main]]
+    name = '澳洲留学'
+    url = '/categories/澳洲留学/'
+    weight = 40
+  [[menu.main]]
+    name = '关于我'
+    url = '/about/'
+    weight = 50
+
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+  page = ['HTML']
+  section = ['HTML', 'RSS']
+
+[outputFormats]
+  [outputFormats.RSS]
+    mediatype = 'application/rss'
+    baseName = 'feed'
+  [outputFormats.JSON]
+    mediatype = 'application/json'
+    baseName = 'index'
+
+[imaging]
+  quality = 85
+  resampleFilter = 'lanczos'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      table = true
+      strikethrough = true
+      linkify = true
+      taskList = true
+  [markup.highlight]
+    style = 'github'
+    lineNos = true
+    codeFences = true
+
+[security]
+  [security.funcs]
+    getenv = ['^HUGO_', '^CI$']
+
+[build]
+  writeStats = true
+  [[build.cachebusters]]
+    source = 'assets/watching/hugo_stats\.json'
+    target = 'styles\.css'
+  [[build.cachebusters]]
+    source = '(postcss|tailwind)\.config\.js'
+    target = 'css'
